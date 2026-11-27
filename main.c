@@ -40,7 +40,6 @@
 #include "util/delay.h"
 #include "cyclesync.h"
 #include "uart_stdout.h"
-#include "PCF8574A.h"
 #include "DS3234.h"
 #include "MCP23008.h"
 
@@ -68,14 +67,18 @@ int main(void)
 {
     //Local Variables
     ds3234_time_t mytime = {0};
-    uint8_t value = 0;
+    
     bool rtc_int;
+    uint32_t systicks;
+    uint8_t cnt = 0; 
+    
+    uint8_t portgvalue;
     
     // Initialization microcontroller
     SYSTEM_Initialize();
     
     // Initialization cycle system with TIC-parameter 
-    CycleSyncInit(1000);
+    CycleSyncInit(10);
     
     //set the output stream and show welcome message
     stdout = &mystdout;
@@ -87,7 +90,9 @@ int main(void)
     RGBLED_B_SetHigh();
     
     // Initialization MESA-AVR-Extension Port-Expander
-    //MCP23008_Init();
+    MCP23008_Init(MCP23008_PF, 0x00);
+    MCP23008_Init(MCP23008_PG, 0xff);
+    MCP23008_Init(MCP23008_PH, 0x00);
     
     //Set RTC-Time
 //    mytime.year = 2026;
@@ -98,29 +103,32 @@ int main(void)
 //    mytime.second = 0;
 //    DS3234_SetTime(&mytime);
     
-    //DS3234_GetTime(&mytime);
-    printf("Zeit: %u:%u\n", (unsigned int)mytime.hour, (unsigned int)mytime.minute);
-    printf("Datum: %u.%u.%u\n", (unsigned int)mytime.day, mytime.month, mytime.year);
+    //Get RTC-Time and send via stdout
+//    DS3234_GetTime(&mytime);
+//    printf("Zeit: %u:%u\n", (unsigned int)mytime.hour, (unsigned int)mytime.minute);
+//    printf("Datum: %u.%u.%u\n", (unsigned int)mytime.day, mytime.month, mytime.year);
     
     while(1)
     {
         CycleSync();
         
+        systicks = GetSysTicks();
+        
         HBLED_Toggle();
         
         //...programm...
         LEDS_C = ~TASTEN; 
-        LEDS_D = SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4;
-
-        MCP23008_WriteByte(PCF8574A_PF,value);        
-        MCP23008_WriteByte(PCF8574A_PG, (0xff-value));
-        value++;
+        //LEDS_D = SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4;
         
-        MCP23008_PH_SetLED1(value&0x01);
-        MCP23008_ReadPin(PCF8574A_MIXEDSIGNALS,6,&rtc_int);       
-        MCP23008_PH_SetLED2(rtc_int);
+        cnt++;
+ 
+        MCP23008_ReadByte(MCP23008_PG, &portgvalue);
+        LEDS_D = portgvalue;
+        MCP23008_WriteByte(MCP23008_PF,(SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4));
+        MCP23008_PH_SetLED_PH4(((~cnt)&0x01));
+        MCP23008_PH_SetLED_PH5(cnt&0x01);
         
         //DS3234_GetTime(&mytime);
-        printf("Zeit: %u:%u\n", (unsigned int)mytime.hour, (unsigned int)mytime.minute);        
+        //printf("Zeit: %u:%u\n", (unsigned int)mytime.hour, (unsigned int)mytime.minute);        
     }    
 }
