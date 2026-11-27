@@ -23,10 +23,10 @@ extern "C" {
 #define MCP23008_PH_ADDR           (MCP23008_BASE_ADDR | 0x02) // 0x22
 
 // Spezifische Pins fuer IC3 (Spezialfunktionen)
-#define IC3_LED1_PIN        4  // PH4: lowaktive LED
-#define IC3_LED2_PIN        5  // PH5: lowaktive LED
-#define IC3_DS3234_RST_PIN  6  // PH6: RTC nRST (Output, Reset, active low)
-#define IC3_DS3234_INT_PIN  7  // PH7: RTC nINT (Input, Interrupt, active low)
+#define PH_LED_PH4_PIN     4  // PH4: lowaktive LED
+#define PH_LED_PH5_PIN     5  // PH5: lowaktive LED
+#define PH_DS3234_RST_PIN  6  // PH6: RTC nRST (Output, Reset, active low)
+#define PH_DS3234_INT_PIN  7  // PH7: RTC nINT (Input, Interrupt, active low)
 
 // Aufzaehlung der IC-Indizes fuer die internen Funktionen
 typedef enum {
@@ -37,7 +37,7 @@ typedef enum {
 } mcp23008_id_t;
 
 // Initialisiert den Treiber und setzt die Startwerte der ICs
-bool MCP23008_Init(void);
+bool MCP23008_Init(mcp23008_id_t id, uint8_t pindirection);
 
 // Schreibt einen kompletten Byte-Wert auf einen bestimmten MCP23008
 bool MCP23008_WriteByte(mcp23008_id_t id, uint8_t value);
@@ -52,8 +52,8 @@ bool MCP23008_WritePin(mcp23008_id_t id, uint8_t pin, bool level);
 bool MCP23008_ReadPin(mcp23008_id_t id, uint8_t pin, bool *level);
 
 // --- Komfortfunktionen fuer IC3 Spezialpins ---
-bool MCP23008_PH_SetLED1(bool turnOn);
-bool MCP23008_PH_SetLED2(bool turnOn);
+bool MCP23008_PH_SetLED_PH4(bool turnOn);
+bool MCP23008_PH_SetLED_PH5(bool turnOn);
 bool MCP23008_PH_SetDS3234Reset(bool active);
 bool MCP23008_PH_GetDS3234Interrupt(bool *level);
 
