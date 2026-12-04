@@ -18,21 +18,15 @@ extern "C" {
 #define MCP23008_BASE_ADDR    0x20
 
 // Definition der drei ICs
-#define MCP23008_PF_ADDR           (MCP23008_BASE_ADDR | 0x00) // 0x20
-#define MCP23008_PG_ADDR           (MCP23008_BASE_ADDR | 0x01) // 0x21
-#define MCP23008_PH_ADDR           (MCP23008_BASE_ADDR | 0x02) // 0x22
-
-// Spezifische Pins fuer IC3 (Spezialfunktionen)
-#define PH_LED_PH4_PIN     4  // PH4: lowaktive LED
-#define PH_LED_PH5_PIN     5  // PH5: lowaktive LED
-#define PH_DS3234_RST_PIN  6  // PH6: RTC nRST (Output, Reset, active low)
-#define PH_DS3234_INT_PIN  7  // PH7: RTC nINT (Input, Interrupt, active low)
+#define MCP23008_00_ADDR           (MCP23008_BASE_ADDR | 0x00) // 0x20
+#define MCP23008_01_ADDR           (MCP23008_BASE_ADDR | 0x01) // 0x21
+#define MCP23008_02_ADDR           (MCP23008_BASE_ADDR | 0x02) // 0x22
 
 // Aufzaehlung der IC-Indizes fuer die internen Funktionen
 typedef enum {
-    MCP23008_PF = 0,
-    MCP23008_PG,
-    MCP23008_PH,
+    MCP23008_00 = 0,
+    MCP23008_01,
+    MCP23008_02,
     MCP23008_NUM_DEVICES
 } mcp23008_id_t;
 
@@ -50,12 +44,6 @@ bool MCP23008_WritePin(mcp23008_id_t id, uint8_t pin, bool level);
 
 // Liest den Zustand eines einzelnen Pins
 bool MCP23008_ReadPin(mcp23008_id_t id, uint8_t pin, bool *level);
-
-// --- Komfortfunktionen fuer IC3 Spezialpins ---
-bool MCP23008_PH_SetLED_PH4(bool turnOn);
-bool MCP23008_PH_SetLED_PH5(bool turnOn);
-bool MCP23008_PH_SetDS3234Reset(bool active);
-bool MCP23008_PH_GetDS3234Interrupt(bool *level);
 
 #ifdef __cplusplus
 }

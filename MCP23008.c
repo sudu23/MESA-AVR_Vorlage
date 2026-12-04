@@ -26,16 +26,16 @@ extern bool TWI1_IsBusy(void);
 #define MCP23008_TWI_TIMEOUT 1000u
 
 static const uint8_t mcp23008_addresses[MCP23008_NUM_DEVICES] = {
-    [MCP23008_PF] = MCP23008_PF_ADDR,
-    [MCP23008_PG] = MCP23008_PG_ADDR,
-    [MCP23008_PH] = MCP23008_PH_ADDR
+    [MCP23008_00] = MCP23008_00_ADDR,
+    [MCP23008_01] = MCP23008_01_ADDR,
+    [MCP23008_02] = MCP23008_02_ADDR
 };
 
 // Shadow-Register fuer den aktuellen Ausgangszustand (1 = High, 0 = Low)
 static uint8_t shadow_registers[MCP23008_NUM_DEVICES] = {
-    [MCP23008_PF] = 0xFFu,
-    [MCP23008_PG] = 0xFFu,
-    [MCP23008_PH] = 0xFFu
+    [MCP23008_00] = 0xFFu,
+    [MCP23008_01] = 0xFFu,
+    [MCP23008_02] = 0xFFu
 };
 
 static bool MCP23008_IsValidId(mcp23008_id_t id) {
@@ -105,7 +105,7 @@ static bool MCP23008_ReadRegister(uint8_t i2c_addr, uint8_t reg_addr, uint8_t *d
 
 /**
  * @brief Initialisiert einen MCP23008-Portexpander.
- * @param id            IC-Index (MCP23008_PF, MCP23008_PG, MCP23008_PH)
+ * @param id            IC-Index (MCP23008_xx)
  * @param pindirection  1 = Eingang, 0 = Ausgang
  */
 bool MCP23008_Init(mcp23008_id_t id, uint8_t pindirection) {
@@ -174,22 +174,4 @@ bool MCP23008_ReadPin(mcp23008_id_t id, uint8_t pin, bool *level) {
     }
 
     return true;
-}
-
-// --- Komfortfunktionen fuer K5 (MCP23008_PH) ---
-
-bool MCP23008_PH_SetLED_PH4(bool turnOn) {
-    return MCP23008_WritePin(MCP23008_PH, PH_LED_PH4_PIN, !turnOn);
-}
-
-bool MCP23008_PH_SetLED_PH5(bool turnOn) {
-    return MCP23008_WritePin(MCP23008_PH, PH_LED_PH5_PIN, !turnOn);
-}
-
-bool MCP23008_PH_SetDS3234Reset(bool active) {
-    return MCP23008_WritePin(MCP23008_PH, PH_DS3234_RST_PIN, !active);
-}
-
-bool MCP23008_PH_GetDS3234Interrupt(bool *level) {
-    return MCP23008_ReadPin(MCP23008_PH, PH_DS3234_INT_PIN, level);
 }
