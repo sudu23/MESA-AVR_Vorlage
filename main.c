@@ -40,7 +40,8 @@
 #include "util/delay.h"
 #include "cyclesync.h"
 #include "uart_stdout.h"
-#include "mesaextension.h"
+#include "DS3234.h"
+#include "MCP23008.h"
 
 /*------------------------------------------------------------------------------
     Defines 
@@ -65,13 +66,13 @@
 int main(void)
 {
     //Local Variables
-    //ds3234_time_t mytime = {0};
+    ds3234_time_t mytime = {0};
     
     bool rtc_int;
     uint32_t systicks;
     uint8_t cnt = 0; 
     
-    uint8_t portivalue;
+    uint8_t portgvalue;
     
     // Initialization microcontroller
     SYSTEM_Initialize();
@@ -89,10 +90,10 @@ int main(void)
     RGBLED_B_SetHigh();
     
     // Initialization MESA-AVR-Extension Port-Expander
-    MesaExt_InitPort(MESAEXT_PORT_H, 0x00);
-    MesaExt_InitPort(MESAEXT_PORT_I, 0xff);
-    MesaExt_InitPort(MESAEXT_PORT_J, 0x00);
-
+    MCP23008_Init(MCP23008_PF, 0x00);
+    MCP23008_Init(MCP23008_PG, 0xff);
+    MCP23008_Init(MCP23008_PH, 0x00);
+    
     //Set RTC-Time
 //    mytime.year = 2026;
 //    mytime.month = 8;
@@ -116,16 +117,16 @@ int main(void)
         HBLED_Toggle();
         
         //...programm...
-        //LEDS_C = ~TASTEN; 
-        LEDS_C = SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4;
+        LEDS_C = ~TASTEN; 
+        //LEDS_D = SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4;
         
         cnt++;
  
-        MesaExt_ReadPort(MESAEXT_PORT_I, &portivalue);
-        LEDS_D = portivalue;
-        MesaExt_WritePort(MESAEXT_PORT_H,~TASTEN);
-        MesaExt_SetLED_PJ4(((~cnt)&0x08));
-        MesaExt_SetLED_PJ5(cnt&0x08);
+        MCP23008_ReadByte(MCP23008_PG, &portgvalue);
+        LEDS_D = portgvalue;
+        MCP23008_WriteByte(MCP23008_PF,(SCHALTER_RECHTS | (SCHALTER_LINKS&0x0f)<<4));
+        MCP23008_PH_SetLED_PH4(((~cnt)&0x01));
+        MCP23008_PH_SetLED_PH5(cnt&0x01);
         
         //DS3234_GetTime(&mytime);
         //printf("Zeit: %u:%u\n", (unsigned int)mytime.hour, (unsigned int)mytime.minute);        
