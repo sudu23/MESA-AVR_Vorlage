@@ -48,9 +48,9 @@
       </logicalFolder>
       <itemPath>cyclesync.h</itemPath>
       <itemPath>DS3234.h</itemPath>
-      <itemPath>PCF8574A.h</itemPath>
       <itemPath>MCP23008.h</itemPath>
       <itemPath>uart_stdout.h</itemPath>
+      <itemPath>mesaextension.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -97,9 +97,9 @@
       <itemPath>main.c</itemPath>
       <itemPath>cyclesync.c</itemPath>
       <itemPath>DS3234.c</itemPath>
-      <itemPath>PCF8574A.c</itemPath>
       <itemPath>MCP23008.c</itemPath>
       <itemPath>uart_stdout.c</itemPath>
+      <itemPath>mesaextension.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -242,26 +242,6 @@
         <property key="program-the-device-with-default-config-words" value="false"/>
         <property key="remove-unused-sections" value="true"/>
       </HI-TECH-LINK>
-      <item path="PCF8574A.c" ex="true" overriding="false">
-        <HI-TECH-COMP>
-        </HI-TECH-COMP>
-        <HI-TECH-LINK>
-        </HI-TECH-LINK>
-        <XC8-CO>
-        </XC8-CO>
-        <XC8-config-global>
-        </XC8-config-global>
-      </item>
-      <item path="PCF8574A.h" ex="true" overriding="false">
-        <HI-TECH-COMP>
-        </HI-TECH-COMP>
-        <HI-TECH-LINK>
-        </HI-TECH-LINK>
-        <XC8-CO>
-        </XC8-CO>
-        <XC8-config-global>
-        </XC8-config-global>
-      </item>
       <Tool>
         <property key="AutoSelectMemRanges" value="auto"/>
         <property key="SecureSegment.SegmentProgramming" value="FullChipProgramming"/>
